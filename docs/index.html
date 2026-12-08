@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fast Download Manager (FDM) - Modern Android Download Manager</title>
+  <style>
+    :root {
+      --bg: #0f141c;
+      --card-bg: #1a2230;
+      --accent: #64b5f6;
+      --text: #e2e8f0;
+      --subtext: #94a3b8;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 60px 20px 30px;
+    }
+    h1 {
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+    p.tagline {
+      font-size: 1.25rem;
+      color: var(--subtext);
+      max-width: 600px;
+      margin: 0 auto 30px;
+    }
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      background-color: var(--accent);
+      color: #0f141c;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      background-color: #90caf9;
+    }
+    .btn-secondary {
+      background-color: var(--card-bg);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .gallery {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 25px;
+    }
+    .screenshot-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+      text-align: center;
+      padding: 15px;
+    }
+    .screenshot-card img {
+      width: 100%;
+      border-radius: 8px;
+      display: block;
+    }
+    .screenshot-card h3 {
+      font-size: 1.1rem;
+      margin: 15px 0 5px;
+    }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--subtext);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Fast Download Manager (FDM)</h1>
+    <p class="tagline">Modern, high-performance Android download manager & media sniffer browser built with Jetpack Compose & Material 3.</p>
+    <div class="btn-group">
+      <a href="https://github.com/riyaz-raz/FDM/releases/latest" class="btn">Download APK</a>
+      <a href="https://github.com/riyaz-raz/FDM" class="btn btn-secondary">View Source on GitHub</a>
+    </div>
+  </header>
+
+  <section class="gallery">
+    <div class="screenshot-card">
+      <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_downloads_screen.png" alt="Downloads Screen">
+      <h3>Downloads Dashboard</h3>
+    </div>
+    <div class="screenshot-card">
+      <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_add_download.png" alt="Add Download Sheet">
+      <h3>Add Download Modal</h3>
+    </div>
+    <div class="screenshot-card">
+      <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_browser_screen.png" alt="Media Browser">
+      <h3>Media Browser</h3>
+    </div>
+    <div class="screenshot-card">
+      <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4_settings_screen.png" alt="Settings Screen">
+      <h3>Preferences & Settings</h3>
+    </div>
+  </section>
+
+  <footer>
+    <p>Released under the MIT License • Developed by riyaz-raz</p>
+  </footer>
+</body>
+</html>

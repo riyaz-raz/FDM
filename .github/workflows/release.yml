@@ -54,5 +54,10 @@ jobs:
           files: dist/*
           fail_on_unmatched_files: true
           generate_release_notes: true
+          body: |
+            ### 📱 App Screenshots & Previews
+            | Downloads | Add Download | Browser | Settings |
+            |:---:|:---:|:---:|:---:|
+            | <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1_downloads_screen.png" width="160" /> | <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2_add_download.png" width="160" /> | <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3_browser_screen.png" width="160" /> | <img src="https://raw.githubusercontent.com/riyaz-raz/FDM/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4_settings_screen.png" width="160" /> |
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -6,6 +6,14 @@ Fast Download Manager (FDM) is a modern, high-performance Android download manag
 
 ---
 
+## Screenshots
+
+| Downloads Dashboard | Add Download Sheet | Media Browser | Settings |
+|:---:|:---:|:---:|:---:|
+| <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_downloads_screen.png" width="200" alt="Downloads Screen"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_add_download.png" width="200" alt="Add Download Modal"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_browser_screen.png" width="200" alt="In-App Browser"/> | <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_settings_screen.png" width="200" alt="Settings Screen"/> |
+
+---
+
 ## 1. Features & Architecture Highlights
 
 - **Streamlined UX**: Focused on 3 core tasks: **Downloads**, **Browser & Media Sniffing**, and **Settings**.

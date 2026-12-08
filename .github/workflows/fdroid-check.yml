@@ -39,4 +39,5 @@ jobs:
           test -f fastlane/metadata/android/en-US/title.txt
           test -f fastlane/metadata/android/en-US/short_description.txt
           test -f fastlane/metadata/android/en-US/full_description.txt
-          echo "Fastlane metadata structure verified successfully."
+          test -d fastlane/metadata/android/en-US/images/phoneScreenshots || test -d fastlane/metadata/android/en-US/phoneScreenshots
+          echo "Fastlane metadata structure and screenshots verified successfully."
