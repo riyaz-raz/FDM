@@ -33,22 +33,39 @@ jobs:
 
       - name: Prepare release assets
         run: |
+          set -euo pipefail
           mkdir -p dist
+          apk_dir="app/build/outputs/apk/release"
+
+          echo "Generated APKs:"
+          find "$apk_dir" -maxdepth 1 -type f -name '*.apk' -print
+
           for arch in armeabi-v7a arm64-v8a x86 x86_64; do
-            source="app/build/outputs/apk/release/app-${arch}-release.apk"
-            destination="dist/fdm_${arch}.apk"
-            test -f "$source"
-            cp "$source" "$destination"
+            source=$(find "$apk_dir" -maxdepth 1 -type f -name "*${arch}*release*.apk" -print -quit)
+            if [ -z "$source" ]; then
+              echo "Missing release APK for ABI: $arch" >&2
+              exit 1
+            fi
+            cp "$source" "dist/fdm_${arch}.apk"
           done
 
-          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk dist/fdm_v8a.apk
+          cp dist/fdm_arm64-v8a.apk dist/fdm_v8a.apk
 
-          test -f app/build/outputs/apk/release/app-universal-release.apk
-          cp app/build/outputs/apk/release/app-universal-release.apk dist/fdm_universal.apk
-          cp app/build/outputs/apk/release/app-universal-release.apk dist/release.apk
+          universal=$(find "$apk_dir" -maxdepth 1 -type f -name '*universal*release*.apk' -print -quit)
+          if [ -z "$universal" ]; then
+            echo "Missing universal release APK" >&2
+            exit 1
+          fi
+          cp "$universal" dist/fdm_universal.apk
+          cp "$universal" dist/release.apk
 
-          test -f app/build/outputs/bundle/release/app-release.aab
-          cp app/build/outputs/bundle/release/app-release.aab dist/fdm_release.aab
+          aab="app/build/outputs/bundle/release/app-release.aab"
+          if [ ! -f "$aab" ]; then
+            echo "Missing release AAB; available bundle outputs:" >&2
+            find app/build/outputs/bundle -type f -print >&2 || true
+            exit 1
+          fi
+          cp "$aab" dist/fdm_release.aab
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
