@@ -41,8 +41,11 @@ jobs:
             cp "$source" "$destination"
           done
 
+          cp app/build/outputs/apk/release/app-arm64-v8a-release.apk dist/fdm_v8a.apk
+
           test -f app/build/outputs/apk/release/app-universal-release.apk
           cp app/build/outputs/apk/release/app-universal-release.apk dist/fdm_universal.apk
+          cp app/build/outputs/apk/release/app-universal-release.apk dist/release.apk
 
           test -f app/build/outputs/bundle/release/app-release.aab
           cp app/build/outputs/bundle/release/app-release.aab dist/fdm_release.aab
